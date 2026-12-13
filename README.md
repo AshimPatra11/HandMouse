@@ -39,13 +39,19 @@ In the finger codes below, the digits go from thumb to little finger, and `1` me
 ## Install (no coding needed)
 
 1. Download **HandMouse.zip** from the [latest release](https://github.com/AshimPatra11/HandMouse/releases/latest).
-2. Right-click the zip, choose **Extract All**, and open the extracted `HandMouse` folder. Don't run it from inside the zip.
-3. Double-click **HandMouse.exe**. The first start takes 15 to 20 seconds.
-4. Show your hand to the camera. Press **Q** in the camera window to quit.
+2. Right-click the zip and choose **Properties**. If you see an **Unblock** box at the bottom, tick it and click **OK**.
+3. Right-click the zip again, choose **Extract All**, and open the extracted `HandMouse` folder. Don't run it from inside the zip.
+4. Double-click **Start HandMouse.bat**. A black window opens and stays open while the app runs. The first start takes 15 to 20 seconds.
+5. Show your hand to the camera. Press **Q** in the camera window to quit.
 
-### Windows warning
+Keep `Start HandMouse.bat`, `HandMouse.exe` and the `_internal` folder together in the same folder.
 
-The app is not signed with a paid publisher certificate, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. On PCs with **Smart App Control** turned on, Windows can block unsigned apps completely. In that case, run the app from source (below).
+### If it doesn't open
+
+- Close any other app that uses the camera (Zoom, Teams, the Camera app).
+- Close any old HandMouse window or end `HandMouse` in Task Manager. A copy that is already running holds the camera.
+- Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+- The app is not signed with a paid publisher certificate. On PCs with **Smart App Control** turned on, Windows can block unsigned apps completely. In that case, run the app from source (below).
 
 ## Run from source
 
