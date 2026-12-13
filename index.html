@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand Gesture Mouse</title>
+<meta name="description" content="Control your Windows PC with hand gestures through your webcam. Free download.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--ink:#13211c;--muted:#4f625a;--line:#cfdad4;--card:#ffffff;--accent:#0b7a5c;--accent-ink:#ffffff;--pip:#d5dfda}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a16;--ink:#e8f1ec;--muted:#9bb0a6;--line:#27382f;--card:#16251f;--accent:#3ddc97;--accent-ink:#06261a;--pip:#2a3d34}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;font-size:18px}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+header{padding:72px 0 40px}
+h1{font-size:clamp(40px,8vw,76px);line-height:1.02;margin:0 0 18px;font-weight:800;letter-spacing:-.02em;max-width:12ch}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:52ch;margin:0 0 30px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:15px 26px;border-radius:10px;font-size:18px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.tab:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sub{display:block;margin-top:12px;font-size:15px;color:var(--muted)}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
+section{padding:42px 0;border-top:1px solid var(--line)}
+section>p{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{font:inherit;font-weight:600;font-size:16px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rows{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.row{display:flex;align-items:center;gap:18px;padding:14px 18px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.pips{display:flex;gap:6px;flex:none}
+.pip{width:14px;height:34px;border-radius:7px;background:var(--pip)}
+.pip.on{background:var(--accent)}
+.pip.thumb{height:22px;align-self:flex-end}
+.what{font-weight:600}
+.how{color:var(--muted);font-size:15px;display:block}
+.key{font-size:15px;color:var(--muted);margin-top:12px}
+ol{padding-left:22px;margin:0}
+li{margin-bottom:12px;padding-left:4px}
+code{background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radius:6px;font-size:.9em}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:20px;font-size:16px}
+footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Your hand is the mouse.</h1>
+  <p class="lead">Hand Gesture Mouse uses your webcam to move the cursor, click, and open apps with your fingers. No extra hardware needed.</p>
+  <a class="btn" href="https://github.com/AshimPatra11/HandMouse/releases/latest/download/HandMouse.zip">Download for Windows</a>
+  <span class="sub">Free. Windows 10 or 11 with a webcam. Unzip it, then double-click HandMouse.exe.</span>
+</header>
+
+<section id="gestures">
+  <h2>Gestures</h2>
+  <p>Each finger bar shows which fingers are up, from thumb on the left to little finger on the right. Filled means up.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-right" aria-selected="true" aria-controls="rows">Right hand: mouse</button>
+    <button class="tab" role="tab" id="t-left" aria-selected="false" aria-controls="rows">Left hand: apps</button>
+  </div>
+  <div class="rows" id="rows" role="tabpanel"></div>
+  <p class="key" id="key"></p>
+</section>
+
+<section id="install">
+  <h2>How to install</h2>
+  <ol>
+    <li>Click <strong>Download for Windows</strong> and save <code>HandMouse.zip</code>.</li>
+    <li>Right-click the zip, choose <strong>Extract All</strong>, and open the new <code>HandMouse</code> folder. Don’t run it from inside the zip.</li>
+    <li>Double-click <code>HandMouse.exe</code>. The first start takes 15 to 20 seconds.</li>
+    <li>Show your hand to the camera. Press <code>Q</code> in the camera window to quit.</li>
+  </ol>
+  <div class="note"><strong>Windows shows a warning?</strong> The app isn’t signed with a paid publisher certificate yet, so Windows may say “Windows protected your PC”. Click <strong>More info</strong>, then <strong>Run anyway</strong>. On PCs with Smart App Control turned on, Windows can block unsigned apps completely.</div>
+</section>
+
+<section id="tips">
+  <h2>Tips</h2>
+  <p>Use good light and keep your hand about an arm’s length from the camera. Close other apps that use the camera, such as Zoom or Teams. The Chrome and WhatsApp gestures need those apps installed on the PC.</p>
+</section>
+
+<footer>Hand Gesture Mouse. Built with Python, OpenCV and MediaPipe. <a href="https://github.com/AshimPatra11/HandMouse" style="color:inherit">View on GitHub</a></footer>
+</div>
+
+<script>
+var data={
+  right:{key:"Right-hand gestures work instantly.",rows:[
+    ["01000","Move the cursor","Point with your index finger"],
+    ["01100","Double click","Index and middle finger"],
+    ["11000","Right click","Thumb and index finger"],
+    ["11111","Minimize window","Open hand, all five fingers"]]},
+  left:{key:"Left-hand gestures: hold the pose for 2 seconds. Each one waits 5 seconds before it can run again.",rows:[
+    ["10000","Open Calculator","Thumb only"],
+    ["01000","Open Chrome","Index finger"],
+    ["01100","Open WhatsApp","Index and middle finger"],
+    ["11000","Open YouTube","Thumb and index finger"],
+    ["01110","Open ChatGPT","Index, middle and ring finger"],
+    ["11111","Open Command Prompt","Open hand, all five fingers"]]}
+};
+function show(hand){
+  var box=document.getElementById("rows"),html="";
+  data[hand].rows.forEach(function(r){
+    var pips="";
+    for(var i=0;i<5;i++){pips+='<span class="pip'+(r[0][i]==="1"?" on":"")+(i===0?" thumb":"")+'"></span>';}
+    html+='<div class="row"><div class="pips" aria-hidden="true">'+pips+'</div><div><span class="what">'+r[1]+'</span><span class="how">'+r[2]+'</span></div></div>';
+  });
+  box.innerHTML=html;
+  document.getElementById("key").textContent=data[hand].key;
+  document.getElementById("t-right").setAttribute("aria-selected",hand==="right");
+  document.getElementById("t-left").setAttribute("aria-selected",hand==="left");
+}
+document.getElementById("t-right").onclick=function(){show("right")};
+document.getElementById("t-left").onclick=function(){show("left")};
+show("right");
+</script>
+</body>
+</html>
